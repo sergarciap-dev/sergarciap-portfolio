@@ -80,7 +80,7 @@ export default function PortfolioPage() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 160;
+      const scrollPosition = window.scrollY + 180;
       for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
         const el = document.getElementById(SECTION_IDS[i]);
         if (el && el.offsetTop <= scrollPosition) {
@@ -289,10 +289,10 @@ export default function PortfolioPage() {
           )}
         </header>
 
-        {/* Hero más directo y equilibrado */}
+        {/* Hero */}
         <section
           id="inicio"
-          className="relative mx-auto max-w-6xl px-6 pb-10 pt-12 sm:px-8 sm:pt-16"
+          className="relative mx-auto max-w-6xl scroll-mt-24 px-6 pb-10 pt-12 sm:px-8 sm:pt-16"
         >
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-8">
@@ -355,7 +355,6 @@ export default function PortfolioPage() {
               </div>
             </div>
 
-            {/* Tarjeta lateral resumen en Hero */}
             <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-5 backdrop-blur-xs lg:col-span-4">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
                 {lang === "es" ? "Resumen Técnico" : "Technical Snapshot"}
@@ -378,7 +377,6 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          {/* Barra inferior del Hero */}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-800/90 pt-4 text-sm">
             <div className="flex items-center gap-2 text-slate-300">
               <MapPin className="h-4 w-4 text-sky-400" />
@@ -412,10 +410,10 @@ export default function PortfolioPage() {
         </section>
       </div>
 
-      {/* CONTENIDO PRINCIPAL CON RITMO COMPACTO */}
-      <main className="mx-auto max-w-6xl space-y-12 px-6 py-12 sm:space-y-16 sm:px-8 sm:py-16">
+      {/* CONTENIDO PRINCIPAL */}
+      <main className="mx-auto max-w-6xl space-y-14 px-6 py-12 sm:space-y-16 sm:px-8 sm:py-16">
         {/* EXPERIENCIA PROFESIONAL */}
-        <section id="experiencia" className="scroll-mt-20">
+        <section id="experiencia" className="scroll-mt-24">
           <div className="mb-6 flex items-center gap-3">
             <div
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
@@ -504,7 +502,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* PROYECTOS DESTACADOS */}
-        <section id="proyectos" className="scroll-mt-20">
+        <section id="proyectos" className="scroll-mt-24">
           <div className="mb-6 flex items-center gap-3">
             <div
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
@@ -627,45 +625,64 @@ export default function PortfolioPage() {
           </div>
         </section>
 
-        {/* SOBRE MÍ + HABILIDADES TÉCNICAS */}
-        <section
-          id="sobre-mi"
-          className="grid scroll-mt-20 grid-cols-1 gap-6 lg:grid-cols-12"
-        >
-          <div
-            className={`flex flex-col justify-between rounded-xl border p-6 lg:col-span-5 ${cardSurfaceClass}`}
-          >
+        {/* SOBRE MÍ (SECCIÓN INDEPENDIENTE) */}
+        <section id="sobre-mi" className="scroll-mt-24">
+          <div className="mb-6 flex items-center gap-3">
+            <div
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
+                darkMode
+                  ? "border-slate-800 bg-slate-900 text-sky-400"
+                  : "border-slate-200 bg-white text-slate-800 shadow-2xs"
+              }`}
+            >
+              <UserCheck className="h-4 w-4" />
+            </div>
             <div>
-              <div className="flex items-center gap-2.5">
-                <UserCheck
-                  className={`h-5 w-5 ${
-                    darkMode ? "text-sky-400" : "text-slate-800"
-                  }`}
-                />
-                <h2 className="text-xl font-bold tracking-tight">
-                  {t.about.heading}
-                </h2>
-              </div>
-              <p className={`mt-1 text-xs sm:text-sm ${mutedTextClass}`}>
+              <h2 className="text-2xl font-bold tracking-tight">
+                {t.about.heading}
+              </h2>
+              <p className={`text-sm ${mutedTextClass}`}>
                 {t.about.subheading}
               </p>
-
-              <div
-                className={`mt-4 space-y-3 text-sm leading-relaxed ${
-                  darkMode ? "text-slate-300" : "text-slate-700"
-                }`}
-              >
-                {t.about.paragraphs.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
             </div>
           </div>
 
-          <div
-            id="habilidades"
-            className="grid scroll-mt-20 grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7"
-          >
+          <div className={`rounded-xl border p-6 ${cardSurfaceClass}`}>
+            <div
+              className={`space-y-3.5 text-sm leading-relaxed sm:text-base ${
+                darkMode ? "text-slate-300" : "text-slate-700"
+              }`}
+            >
+              {t.about.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* HABILIDADES TÉCNICAS (SECCIÓN INDEPENDIENTE) */}
+        <section id="habilidades" className="scroll-mt-24">
+          <div className="mb-6 flex items-center gap-3">
+            <div
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
+                darkMode
+                  ? "border-slate-800 bg-slate-900 text-sky-400"
+                  : "border-slate-200 bg-white text-slate-800 shadow-2xs"
+              }`}
+            >
+              <Wrench className="h-4 w-4" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight">
+                {t.skills.heading}
+              </h2>
+              <p className={`text-sm ${mutedTextClass}`}>
+                {t.skills.subheading}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {t.skills.categories.map((category, index) => (
               <div
                 key={category.title}
@@ -701,7 +718,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* FORMACIÓN ACADÉMICA */}
-        <section id="formacion" className="scroll-mt-20">
+        <section id="formacion" className="scroll-mt-24">
           <div className="mb-6 flex items-center gap-3">
             <div
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${
@@ -751,7 +768,7 @@ export default function PortfolioPage() {
         </section>
 
         {/* CONTACTO */}
-        <section id="contacto" className="scroll-mt-20">
+        <section id="contacto" className="scroll-mt-24">
           <div className={`rounded-2xl border p-6 sm:p-8 ${cardSurfaceClass}`}>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
               <div className="md:col-span-7">
