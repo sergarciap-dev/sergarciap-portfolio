@@ -129,6 +129,8 @@ export default function PortfolioPage() {
 
   const getProjectIcon = (id: string) => {
     if (id.includes("nexus")) return <Cpu className="h-4 w-4 text-sky-400" />;
+    if (id.includes("sla") || id.includes("incident"))
+      return <ShieldCheck className="h-4 w-4 text-cyan-400" />;
     if (id.includes("qa"))
       return <Terminal className="h-4 w-4 text-emerald-400" />;
     return <ShieldCheck className="h-4 w-4 text-indigo-400" />;
@@ -303,8 +305,8 @@ export default function PortfolioPage() {
                 </span>
                 <span>
                   {lang === "es"
-                    ? "Disponible para oportunidades en TI, QA y Desarrollo"
-                    : "Available for IT, QA & Software Engineering roles"}
+                    ? "Disponible para oportunidades en TI, QA, Desarrollo y Ciberseguridad"
+                    : "Open to opportunities in IT, QA, Development & Cybersecurity"}
                 </span>
               </div>
 
@@ -589,7 +591,7 @@ export default function PortfolioPage() {
                 </div>
 
                 <div
-                  className={`mt-5 flex items-center justify-between border-t pt-3.5 text-sm font-semibold ${
+                  className={`mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5 text-sm font-semibold ${
                     darkMode ? "border-slate-800" : "border-slate-100"
                   }`}
                 >
@@ -606,19 +608,37 @@ export default function PortfolioPage() {
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
 
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 transition-colors ${
-                      darkMode
-                        ? "text-slate-300 hover:bg-slate-800 hover:text-white"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                    }`}
-                  >
-                    <GithubIcon className="h-4 w-4" />
-                    <span>GitHub</span>
-                  </a>
+                  <div className="flex items-center gap-2">
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition-colors ${
+                          darkMode
+                            ? "text-cyan-300 hover:bg-slate-800 hover:text-white"
+                            : "text-sky-700 hover:bg-sky-50"
+                        }`}
+                      >
+                        <span>{t.projects.labels.liveDemo}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-1.5 rounded-md px-2 py-1 transition-colors ${
+                        darkMode
+                          ? "text-slate-300 hover:bg-slate-800 hover:text-white"
+                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                      }`}
+                    >
+                      <GithubIcon className="h-4 w-4" />
+                      <span>GitHub</span>
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}

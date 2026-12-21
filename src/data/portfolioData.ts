@@ -2,170 +2,133 @@ export type Language = "es" | "en";
 
 export interface ProjectItem {
   id: string;
-  title: string;
   category: string;
+  title: string;
+  screenshotPlaceholder: string;
   description: string;
   problem: string;
   solution: string;
   technologies: string[];
   repoUrl: string;
   demoUrl?: string;
-  screenshotPlaceholder: string;
-}
-
-export interface ExperienceItem {
-  role: string;
-  company: string;
-  period: string;
-  responsibilities: string[];
-}
-
-export interface EducationItem {
-  degree: string;
-  institution: string;
-  type: string;
-}
-
-export interface SkillCategory {
-  title: string;
-  skills: string[];
 }
 
 export interface PortfolioContent {
   nav: {
-    about: string;
     experience: string;
     projects: string;
-    education: string;
+    about: string;
     skills: string;
+    education: string;
     contact: string;
   };
   hero: {
-    name: string;
     title: string;
+    name: string;
     specialties: string;
     description: string;
-    location: string;
     viewProjectsBtn: string;
-    downloadCvBtn: string;
-  };
-  about: {
-    heading: string;
-    subheading: string;
-    paragraphs: string[];
-    highlights: {
-      label: string;
-      value: string;
-    }[];
+    location: string;
   };
   experience: {
     heading: string;
     subheading: string;
-    items: ExperienceItem[];
+    items: {
+      role: string;
+      company: string;
+      period: string;
+      responsibilities: string[];
+    }[];
   };
   projects: {
     heading: string;
     subheading: string;
     labels: {
+      viewDetails: string;
       problem: string;
       solution: string;
       technologies: string;
-      viewDetails: string;
       repository: string;
       liveDemo: string;
     };
     items: ProjectItem[];
   };
-  education: {
+  about: {
     heading: string;
     subheading: string;
-    items: EducationItem[];
+    paragraphs: string[];
+    highlights: { label: string; value: string }[];
   };
   skills: {
     heading: string;
     subheading: string;
-    categories: SkillCategory[];
+    categories: {
+      title: string;
+      skills: string[];
+    }[];
+  };
+  education: {
+    heading: string;
+    subheading: string;
+    items: {
+      degree: string;
+      institution: string;
+      type: string;
+    }[];
   };
   contact: {
     heading: string;
     message: string;
     emailLabel: string;
-    locationLabel: string;
     copyAction: string;
     copiedFeedback: string;
+    locationLabel: string;
   };
 }
 
 export const portfolioData: Record<Language, PortfolioContent> = {
   es: {
     nav: {
-      about: "Sobre mí",
       experience: "Experiencia",
       projects: "Proyectos",
-      education: "Formación",
+      about: "Sobre mí",
       skills: "Habilidades",
+      education: "Formación",
       contact: "Contacto",
     },
     hero: {
-      name: "Sergio García Puente",
       title: "Ingeniero en Informática",
+      name: "Sergio García Puente",
       specialties: "Desarrollo Web | QA Testing | Soporte TI | Ciberseguridad",
       description:
         "Profesional de informática enfocado en calidad de software, desarrollo web, soporte operacional y seguridad de aplicaciones. Orientado a la mejora continua, automatización de procesos y entrega de soluciones tecnológicas confiables.",
-      location: "Quilpué, Chile",
       viewProjectsBtn: "Ver proyectos",
-      downloadCvBtn: "Descargar CV (PDF)",
-    },
-    about: {
-      heading: "Sobre mí",
-      subheading: "Perfil profesional y áreas de enfoque técnico",
-      paragraphs: [
-        "Soy Ingeniero en Informática titulado de DUOC UC, con formación complementaria en ciberseguridad industrial, ciberdefensa, desarrollo full-stack y gestión de proyectos. Mi trayectoria combina el aseguramiento de calidad de software (QA funcional y automatizado), la administración y normalización de infraestructura TI, y el desarrollo de aplicaciones.",
-        "Me enfoco en construir y validar software confiable, aplicando buenas prácticas de control de versiones, automatización de pruebas y criterios de seguridad desde el diseño de cada solución.",
-      ],
-      highlights: [
-        {
-          label: "Título Profesional",
-          value: "Ingeniero en Informática – DUOC UC",
-        },
-        {
-          label: "Enfoque Técnico",
-          value: "QA Testing, Desarrollo Web, Soporte TI y Ciberseguridad",
-        },
-        {
-          label: "Metodologías",
-          value: "Scrum, BDD (Gherkin) y Mejora Continua",
-        },
-        { label: "Ubicación", value: "Quilpué, Región de Valparaíso, Chile" },
-      ],
+      location: "Quilpué, Chile",
     },
     experience: {
       heading: "Experiencia Profesional",
       subheading:
-        "Trayectoria en aseguramiento de calidad, automatización e infraestructura TI",
+        "Trayectoria en aseguramiento de calidad, operación y soporte TI.",
       items: [
         {
           role: "QA Tester Funcional y Automatizador",
-          company: "Accenture – Proyecto Banco BCI",
-          period: "Octubre 2025 – Febrero 2026",
+          company: "Accenture — Proyecto Banco BCI",
+          period: "Oct 2025 – Feb 2026",
           responsibilities: [
-            "Diseño de casos de prueba utilizando Gherkin.",
-            "Automatización de pruebas con Selenium.",
-            "Validación de aplicaciones web y móviles.",
-            "Gestión de incidencias mediante Jira.",
-            "Trabajo con metodologías ágiles Scrum.",
-            "Uso de repositorios Git.",
+            "Diseño de casos de prueba en Gherkin (BDD) y automatización de flujos web y móviles con Selenium.",
+            "Reducción de tiempos de validación manual en entregas ágiles bajo metodología Scrum.",
+            "Gestión y trazabilidad de incidencias en Jira antes de despliegues a producción.",
+            "Coordinación de pruebas y control de versiones utilizando Git.",
           ],
         },
         {
-          role: "Practicante de Infraestructura y Seguridad TI",
+          role: "Practicante de Infraestructura y Gestión Operativa",
           company: "Empresas SB",
-          period: "Septiembre 2023 – Diciembre 2023",
+          period: "Sep 2023 – Dic 2023",
           responsibilities: [
-            "Validación de controles DNS y anexos.",
-            "Normalización de equipos mediante políticas.",
-            "Gestión de requerimientos e incidencias mediante Jira.",
-            "Elaboración de reportes técnicos.",
+            "Atención a usuarios internos y mesa de ayuda TI, logrando un 98% de resolución en el primer contacto (FCR).",
+            "Registro estructurado y trazabilidad de activos e incidencias en plataformas internas.",
+            "Soporte a la continuidad operativa y gestión de requerimientos técnicos.",
           ],
         },
       ],
@@ -173,239 +136,230 @@ export const portfolioData: Record<Language, PortfolioContent> = {
     projects: {
       heading: "Proyectos Destacados",
       subheading:
-        "Desarrollos orientados a ingeniería de software, automatización y seguridad",
+        "Soluciones orientadas a operación TI, QA, IA y ciberseguridad.",
       labels: {
-        problem: "Problema que resuelve",
+        viewDetails: "Ver detalle",
+        problem: "Desafío",
         solution: "Solución implementada",
         technologies: "Tecnologías utilizadas",
-        viewDetails: "Ver detalle técnico",
-        repository: "Repositorio GitHub",
-        liveDemo: "Demostración",
+        repository: "Ver repositorio",
+        liveDemo: "Ver demo",
       },
       items: [
         {
-          id: "nexus-ops-agent",
-          title: "NexusOps AI Agent",
-          category: "Desarrollo de Software & Automatización",
+          id: "incident-sla-triage-portal",
+          category: "ITSM / SLA / Ciberseguridad",
+          title: "Incident & SLA Triage Portal",
+          screenshotPlaceholder:
+            "Consola ITSM · SLA en tiempo real · Runbooks · Exportación CSV/JSON",
           description:
-            "Sistema de asistencia operativa B2B con consulta estructurada en base de datos, recuperación documental y flujo de aprobación supervisada.",
+            "Portal operativo estilo ITSM para triaje de incidentes, control de tiempos de respuesta (SLA), runbooks aplicables, roles de demo (Operador/Admin) y exportación CSV/JSON.",
           problem:
-            "La atención operativa requiere consultar estados de órdenes y políticas internas sin comprometer la integridad de los datos ni ejecutar acciones críticas de forma desatendida.",
+            "Los equipos de soporte y ciberseguridad operativa necesitan priorizar incidentes críticos (P1–P4), evitar vencimientos de SLA y estandarizar cierres en primer contacto (FCR) sin depender de herramientas pesadas.",
           solution:
-            "Aplicación full-stack con interfaz web en Next.js y API REST en Python (FastAPI) que integra consultas SQL, búsqueda documental en PostgreSQL (pgvector) y una bandeja de revisión humana para solicitudes sensibles.",
+            "Se desarrolló una consola autosuficiente en Next.js y TypeScript con métricas en tiempo real (SLA, MTTR, FCR), edición con recálculo automático de vencimientos, runbooks guiados, control de rol de demostración, persistencia en localStorage y exportación en CSV/JSON.",
           technologies: [
-            "Python",
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Lucide React",
+            "localStorage",
+          ],
+          repoUrl: "https://github.com/sergarciap-dev/incident-sla-portal",
+          demoUrl: "https://incident-sla-portal.vercel.app/",
+        },
+        {
+          id: "nexusops-ai-agent",
+          category: "IA Operativa / Full-Stack",
+          title: "NexusOps AI Agent",
+          screenshotPlaceholder:
+            "Agente operativo · Consultas SQL · Búsqueda vectorial pgvector",
+          description:
+            "Aplicación full-stack de asistencia operativa con consultas SQL y búsqueda documental vectorial, incorporando aprobación humana supervisada.",
+          problem:
+            "La consulta manual de bases de datos y documentación interna ralentiza la operación, pero automatizar ejecuciones críticas sin control introduce riesgos de seguridad.",
+          solution:
+            "Se implementó un agente basado en LangGraph y FastAPI integrado con PostgreSQL (pgvector) y Next.js, incluyendo un flujo de aprobación humana (human-in-the-loop) antes de ejecutar acciones sensibles.",
+          technologies: [
+            "Next.js",
             "FastAPI",
             "LangGraph",
             "PostgreSQL",
             "pgvector",
-            "Next.js",
             "Git",
           ],
-          repoUrl: "https://github.com/sergarciap-dev/nexus-ops-agent",
-          screenshotPlaceholder: "Consola operativa y flujo HITL",
+          repoUrl: "https://github.com/sergarciap-dev",
         },
         {
-          id: "qa-selenium-bdd-suite",
-          title: "SecureBank Test Framework – Suite BDD",
-          category: "QA y Automatización",
+          id: "securebank-qa-framework",
+          category: "QA Automation / CI-CD",
+          title: "SecureBank Test Framework",
+          screenshotPlaceholder:
+            "Pruebas BDD · Selenium · Integración continua CI/CD",
           description:
-            "Estructura de pruebas automatizadas orientada a escenarios bancarios y flujos web críticos bajo enfoque Behavior-Driven Development.",
+            "Estructura de automatización de pruebas orientada a escenarios bancarios con integración CI/CD para agilizar la validación continua y el control de calidad.",
           problem:
-            "La ejecución repetitiva de pruebas funcionales manuales incrementa los tiempos de validación antes de cada pase a producción.",
+            "Las regresiones manuales en flujos financieros consumían tiempo crítico antes de cada entrega en entornos ágiles.",
           solution:
-            "Implementación de escenarios legibles en Gherkin vinculados a scripts automatizados en Selenium con reportes de ejecución e integración CI/CD en GitHub.",
+            "Se estructuró un framework de pruebas automatizadas con Gherkin y Selenium conectado a flujos CI/CD en GitHub para asegurar trazabilidad y detección temprana de defectos.",
           technologies: [
-            "Java",
-            "Python",
+            "QA Automation",
             "Selenium",
             "Gherkin",
-            "Cucumber",
             "CI/CD",
             "GitHub",
           ],
-          repoUrl:
-            "https://github.com/sergarciap-dev/securebank-test-framework",
-          screenshotPlaceholder: "Suite BDD y reportes de ejecución",
-        },
-        {
-          id: "api-security-validation",
-          title: "Validación de Seguridad en APIs y Entornos Linux",
-          category: "Ciberseguridad",
-          description:
-            "Conjunto de pruebas y listas de verificación técnica para evaluar controles de acceso, manejo de sesiones y exposición de endpoints REST.",
-          problem:
-            "Las APIs web suelen exponer fallos de configuración, validación insuficiente de entradas o controles de autenticación débiles si no se auditan sistemáticamente.",
-          solution:
-            "Estandarización de colecciones de prueba en Postman y scripts de verificación sobre servicios en Linux para validar cabeceras, códigos de respuesta y políticas de acceso.",
-          technologies: [
-            "Linux",
-            "Postman",
-            "Python",
-            "SQL",
-            "Seguridad de APIs",
-          ],
-          repoUrl: "https://github.com/sergarciap-dev/py-security-scanner",
-          screenshotPlaceholder: "Checklist y validación de endpoints",
+          repoUrl: "https://github.com/sergarciap-dev",
         },
       ],
     },
-    education: {
-      heading: "Formación Académica",
+    about: {
+      heading: "Sobre mí",
       subheading:
-        "Estudios superiores, diplomados de especialización y certificaciones",
-      items: [
+        "Precisión técnica con enfoque práctico y orientado a la calidad.",
+      paragraphs: [
+        "Soy Sergio García Puente, Ingeniero en Informática (DUOC UC) radicado en Quilpué, Chile. Combino aseguramiento de calidad (QA funcional y automatizado), desarrollo web, soporte de infraestructura TI y ciberseguridad para entregar soluciones confiables.",
+        "Cuento con diplomados en Ciberseguridad y Ciberdefensa, certificación en fundamentos de hacking con IA y experiencia práctica en entornos bancarios y operativos usando herramientas como Git, Jira, Jenkins y Power BI.",
+      ],
+      highlights: [
+        { label: "Formación", value: "Ingeniero en Informática — DUOC UC" },
         {
-          degree: "Desarrollo de Aplicaciones Full Stack Java Trainee",
-          institution: "Talento Digital para Chile / SENCE",
-          type: "Certificación",
+          label: "Enfoque",
+          value: "TI · QA · Desarrollo Web · Ciberseguridad",
         },
+        { label: "Ubicación", value: "Quilpué, Región de Valparaíso, Chile" },
         {
-          degree:
-            "Certificación en Fundamentos de Hacking con Inteligencia Artificial",
-          institution: "8.8 Academy",
-          type: "Certificación",
-        },
-        {
-          degree: "Certificación en Gestión de Proyectos Mineros",
-          institution: "Mineclass",
-          type: "Certificación",
-        },
-        {
-          degree: "Diplomado en Fundamentos de Ciberseguridad Industrial",
-          institution: "Universidad de Santiago de Chile",
-          type: "Diplomado",
-        },
-        {
-          degree: "Diplomado en Ciberseguridad y Ciberdefensa",
-          institution: "Universidad Autónoma de Chile",
-          type: "Diplomado",
-        },
-        {
-          degree: "Ingeniería en Informática",
-          institution: "DUOC UC",
-          type: "Título Profesional",
+          label: "Disponibilidad",
+          value: "Inmediata (Presencial / Híbrido / Remoto)",
         },
       ],
     },
     skills: {
       heading: "Habilidades Técnicas",
-      subheading:
-        "Conocimientos y herramientas organizados por área de especialidad",
+      subheading: "Herramientas y tecnologías con las que trabajo.",
       categories: [
         {
-          title: "Desarrollo de software",
+          title: "Desarrollo Web",
           skills: [
-            "Java",
-            "JavaScript",
+            "Next.js",
             "React",
-            "Python",
+            "TypeScript",
+            "Tailwind CSS",
             "SQL",
-            "HTML y CSS",
+            "APIs REST",
           ],
         },
         {
-          title: "QA y automatización",
+          title: "QA Testing & Automatización",
           skills: [
             "Selenium",
-            "Postman",
-            "Gherkin",
-            "Cucumber",
+            "Gherkin (BDD)",
+            "Pruebas Funcionales",
             "Jira",
-            "Jenkins",
+            "Scrum",
           ],
         },
         {
-          title: "Ciberseguridad",
+          title: "Ciberseguridad & Soporte TI",
           skills: [
+            "Ciberseguridad",
+            "Ciberdefensa",
+            "AppSec & APIs",
             "Linux",
-            "Seguridad de aplicaciones",
-            "Seguridad de APIs",
-            "Análisis de vulnerabilidades",
+            "Mesa de Ayuda / SLA",
+            "Análisis de Vulnerabilidades",
           ],
         },
         {
-          title: "Herramientas",
-          skills: ["Git", "GitHub", "Power BI", "Excel", "Bizagi"],
+          title: "Herramientas & Datos",
+          skills: ["Git", "GitHub", "Jenkins", "CI/CD", "Power BI", "Vercel"],
+        },
+      ],
+    },
+    education: {
+      heading: "Formación y Certificaciones",
+      subheading: "Estudios formales, diplomados y especializaciones.",
+      items: [
+        {
+          degree: "Ingeniería en Informática",
+          institution: "Duoc UC · Mar 2018 – Ene 2024",
+          type: "Título",
+        },
+        {
+          degree: "Diplomados en Ciberseguridad y Ciberdefensa",
+          institution: "Universidad Autónoma de Chile · Dic 2023 – May 2024",
+          type: "Diplomado",
+        },
+        {
+          degree:
+            "Certificación en Fundamentos de Hacking con Inteligencia Artificial",
+          institution: "8.8 Academy · Abril 2026",
+          type: "Certificación",
+        },
+        {
+          degree: "Desarrollo de Aplicaciones Full Stack Java Trainee",
+          institution: "Talento Digital para Chile / SENCE · Nov 2026",
+          type: "Certificación",
+        },
+        {
+          degree: "Certificación en Gestión de Proyectos Mineros",
+          institution: "Mineclass · Abril 2026",
+          type: "Certificación",
         },
       ],
     },
     contact: {
       heading: "Contacto",
       message:
-        "¿Tienes un proyecto o una oportunidad interesante? Estoy abierto a nuevas oportunidades profesionales en desarrollo de software, QA, automatización y áreas relacionadas con tecnología.",
+        "¿Conversamos sobre una oportunidad laboral o un proyecto? Estoy disponible para roles en TI, QA, Desarrollo y Ciberseguridad.",
       emailLabel: "sergiogpuente88@gmail.com",
-      locationLabel: "Quilpué, Chile",
       copyAction: "Copiar correo",
       copiedFeedback: "Correo copiado",
+      locationLabel: "Quilpué, Región de Valparaíso, Chile",
     },
   },
   en: {
     nav: {
-      about: "About",
       experience: "Experience",
       projects: "Projects",
-      education: "Education",
+      about: "About",
       skills: "Skills",
+      education: "Education",
       contact: "Contact",
     },
     hero: {
-      name: "Sergio García Puente",
       title: "Computer Engineer",
+      name: "Sergio García Puente",
       specialties: "Web Development | QA Testing | IT Support | Cybersecurity",
       description:
-        "IT professional focused on software quality, web development, operational support, and application security. Committed to continuous improvement, process automation, and delivering reliable technological solutions.",
-      location: "Quilpué, Chile",
+        "IT professional focused on software quality, web development, operational support, and application security. Committed to continuous improvement, process automation, and reliable technology solutions.",
       viewProjectsBtn: "View projects",
-      downloadCvBtn: "Download CV (PDF)",
-    },
-    about: {
-      heading: "About Me",
-      subheading: "Professional profile and technical focus areas",
-      paragraphs: [
-        "I am a Computer Engineer graduated from DUOC UC, with postgraduate diplomas in industrial cybersecurity, cyberdefense, full-stack development, and project management. My background combines functional and automated software quality assurance (QA), IT infrastructure standardization, and application development.",
-        "I focus on building and validating reliable software by applying version control best practices, test automation, and security criteria from the design stage.",
-      ],
-      highlights: [
-        { label: "Degree", value: "Computer Engineer – DUOC UC" },
-        {
-          label: "Technical Focus",
-          value: "QA Testing, Web Development, IT Support & Cybersecurity",
-        },
-        {
-          label: "Methodologies",
-          value: "Scrum, BDD (Gherkin) & Continuous Improvement",
-        },
-        { label: "Location", value: "Quilpué, Valparaíso Region, Chile" },
-      ],
+      location: "Quilpué, Chile",
     },
     experience: {
-      heading: "Professional Experience",
+      heading: "Work Experience",
       subheading:
-        "Background in quality assurance, test automation, and IT infrastructure",
+        "Background in quality assurance, operations, and IT support.",
       items: [
         {
           role: "Functional & Automation QA Tester",
-          company: "Accenture – Banco BCI Project",
-          period: "October 2025 – February 2026",
+          company: "Accenture — Banco BCI Project",
+          period: "Oct 2025 – Feb 2026",
           responsibilities: [
-            "Test case design using Gherkin.",
-            "Test automation with Selenium.",
-            "Validation of web and mobile applications.",
-            "Issue tracking and management using Jira.",
-            "Collaboration under Scrum agile methodologies.",
-            "Version control management with Git repositories.",
+            "Designed test cases in Gherkin (BDD) and automated web and mobile flows with Selenium.",
+            "Reduced manual validation times in agile deliveries under Scrum methodology.",
+            "Managed and tracked defects in Jira prior to production releases.",
+            "Coordinated testing workflows and version control using Git.",
           ],
         },
         {
-          role: "IT Infrastructure & Security Intern",
+          role: "Infrastructure & Operational Management Intern",
           company: "Empresas SB",
-          period: "September 2023 – December 2023",
+          period: "Sep 2023 – Dic 2023",
           responsibilities: [
-            "Validation of DNS controls and extensions.",
-            "Workstation standardization through security policies.",
-            "Request and incident management via Jira.",
-            "Preparation of technical reports.",
+            "Handled internal user requests and IT help desk tickets, achieving a 98% first-contact resolution rate (FCR).",
+            "Maintained structured records and traceability of IT assets and incidents.",
+            "Supported operational continuity and technical request management.",
           ],
         },
       ],
@@ -413,162 +367,183 @@ export const portfolioData: Record<Language, PortfolioContent> = {
     projects: {
       heading: "Featured Projects",
       subheading:
-        "Solutions focused on software engineering, automation, and security",
+        "Solutions focused on IT operations, QA, AI, and cybersecurity.",
       labels: {
-        problem: "Problem solved",
-        solution: "Implemented solution",
+        viewDetails: "View details",
+        problem: "Challenge",
+        solution: "Solution implemented",
         technologies: "Technologies used",
-        viewDetails: "Technical details",
-        repository: "GitHub Repository",
-        liveDemo: "Live Demo",
+        repository: "View repository",
+        liveDemo: "Live demo",
       },
       items: [
         {
-          id: "nexus-ops-agent",
-          title: "NexusOps AI Agent",
-          category: "Software Development & Automation",
+          id: "incident-sla-triage-portal",
+          category: "ITSM / SLA / Cybersecurity",
+          title: "Incident & SLA Triage Portal",
+          screenshotPlaceholder:
+            "ITSM Console · Real-time SLA · Runbooks · CSV/JSON Export",
           description:
-            "B2B operational support system featuring structured database queries, document retrieval, and supervised approval workflows.",
+            "ITSM-style operational portal for incident triage, real-time SLA tracking, actionable runbooks, demo roles (Operator/Admin), and CSV/JSON export.",
           problem:
-            "Operational support requires querying order statuses and internal policies without compromising data integrity or executing critical actions unattended.",
+            "Support and operational security teams need to prioritize critical incidents (P1–P4), prevent SLA breaches, and standardize first-contact resolution (FCR) without relying on heavy legacy tooling.",
           solution:
-            "Full-stack application with a Next.js web interface and a Python (FastAPI) REST API integrating SQL queries, PostgreSQL (pgvector) document search, and a human review queue.",
+            "Built a self-contained console using Next.js and TypeScript featuring real-time metrics (SLA, MTTR, FCR), incident editing with automatic SLA recalculation, guided runbooks, demo role control, localStorage persistence, and CSV/JSON export.",
           technologies: [
-            "Python",
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Lucide React",
+            "localStorage",
+          ],
+          repoUrl: "https://github.com/sergarciap-dev/incident-sla-portal",
+          demoUrl: "https://incident-sla-portal.vercel.app/",
+        },
+        {
+          id: "nexusops-ai-agent",
+          category: "Operational AI / Full-Stack",
+          title: "NexusOps AI Agent",
+          screenshotPlaceholder: "Ops AI Agent · SQL Queries · pgvector Search",
+          description:
+            "Full-stack operational assistance app with SQL querying and vector document search, featuring human-in-the-loop approval.",
+          problem:
+            "Manual database and documentation queries slow down operations, while unguarded automated executions introduce security risks.",
+          solution:
+            "Implemented a LangGraph and FastAPI agent integrated with PostgreSQL (pgvector) and Next.js, requiring human approval before executing critical actions.",
+          technologies: [
+            "Next.js",
             "FastAPI",
             "LangGraph",
             "PostgreSQL",
             "pgvector",
-            "Next.js",
             "Git",
           ],
-          repoUrl: "https://github.com/sergarciap-dev/nexus-ops-agent",
-          screenshotPlaceholder: "Operational console and HITL workflow",
+          repoUrl: "https://github.com/sergarciap-dev",
         },
         {
-          id: "qa-selenium-bdd-suite",
-          title: "SecureBank Test Framework – BDD Suite",
-          category: "QA & Automation",
+          id: "securebank-qa-framework",
+          category: "QA Automation / CI-CD",
+          title: "SecureBank Test Framework",
+          screenshotPlaceholder: "BDD Tests · Selenium · CI/CD Integration",
           description:
-            "Automated testing structure tailored for banking scenarios and critical web workflows under a Behavior-Driven Development approach.",
+            "Test automation framework tailored to banking scenarios with CI/CD integration to streamline continuous validation and quality control.",
           problem:
-            "Repetitive manual functional testing increases validation lead times prior to production releases.",
+            "Manual regression testing across financial flows consumed critical time before every agile release.",
           solution:
-            "Implementation of readable Gherkin scenarios linked to automated Selenium scripts with execution reporting and CI/CD integration on GitHub.",
+            "Structured an automated test framework with Gherkin and Selenium connected to GitHub CI/CD pipelines for traceability and early defect detection.",
           technologies: [
-            "Java",
-            "Python",
+            "QA Automation",
             "Selenium",
             "Gherkin",
-            "Cucumber",
             "CI/CD",
             "GitHub",
           ],
-          repoUrl:
-            "https://github.com/sergarciap-dev/securebank-test-framework",
-          screenshotPlaceholder: "BDD suite and execution reports",
-        },
-        {
-          id: "api-security-validation",
-          title: "API & Linux Environment Security Validation",
-          category: "Cybersecurity",
-          description:
-            "Technical test suite and checklist for evaluating access controls, session handling, and REST endpoint exposure.",
-          problem:
-            "Web APIs often expose configuration flaws, insufficient input validation, or weak authentication controls if not systematically audited.",
-          solution:
-            "Standardization of Postman test collections and verification scripts on Linux services to validate headers, status codes, and access policies.",
-          technologies: ["Linux", "Postman", "Python", "SQL", "API Security"],
-          repoUrl: "https://github.com/sergarciap-dev/py-security-scanner",
-          screenshotPlaceholder: "Endpoint verification checklist",
+          repoUrl: "https://github.com/sergarciap-dev",
         },
       ],
     },
-    education: {
-      heading: "Academic Background",
-      subheading: "Higher education, postgraduate diplomas, and certifications",
-      items: [
+    about: {
+      heading: "About Me",
+      subheading:
+        "Technical precision with a practical, quality-driven mindset.",
+      paragraphs: [
+        "I am Sergio García Puente, a Computer Engineer (DUOC UC) based in Quilpué, Chile. I combine quality assurance (functional and automated QA), web development, IT infrastructure support, and cybersecurity to deliver reliable solutions.",
+        "Backed by diplomas in Cybersecurity and Cyberdefense, a certification in AI-assisted hacking fundamentals, and hands-on experience in banking and operational environments using Git, Jira, Jenkins, and Power BI.",
+      ],
+      highlights: [
+        { label: "Degree", value: "Computer Engineering — DUOC UC" },
         {
-          degree: "Full Stack Java Application Development Trainee",
-          institution: "Talento Digital para Chile / SENCE",
-          type: "Certification",
+          label: "Focus",
+          value: "IT · QA · Web Development · Cybersecurity",
         },
+        { label: "Location", value: "Quilpué, Valparaíso Region, Chile" },
         {
-          degree: "Certification in Fundamentals of Hacking with AI",
-          institution: "8.8 Academy",
-          type: "Certification",
-        },
-        {
-          degree: "Certification in Mining Project Management",
-          institution: "Mineclass",
-          type: "Certification",
-        },
-        {
-          degree: "Diploma in Fundamentals of Industrial Cybersecurity",
-          institution: "Universidad de Santiago de Chile",
-          type: "Postgraduate Diploma",
-        },
-        {
-          degree: "Diploma in Cybersecurity and Cyberdefense",
-          institution: "Universidad Autónoma de Chile",
-          type: "Postgraduate Diploma",
-        },
-        {
-          degree: "Computer Engineering (Ingeniería en Informática)",
-          institution: "DUOC UC",
-          type: "Professional Degree",
+          label: "Availability",
+          value: "Immediate (On-site / Hybrid / Remote)",
         },
       ],
     },
     skills: {
       heading: "Technical Skills",
-      subheading: "Knowledge and tools organized by specialty area",
+      subheading: "Tools and technologies I work with.",
       categories: [
         {
-          title: "Software Development",
+          title: "Web Development",
           skills: [
-            "Java",
-            "JavaScript",
+            "Next.js",
             "React",
-            "Python",
+            "TypeScript",
+            "Tailwind CSS",
             "SQL",
-            "HTML & CSS",
+            "REST APIs",
           ],
         },
         {
-          title: "QA & Automation",
+          title: "QA Testing & Automation",
           skills: [
             "Selenium",
-            "Postman",
-            "Gherkin",
-            "Cucumber",
+            "Gherkin (BDD)",
+            "Functional Testing",
             "Jira",
-            "Jenkins",
+            "Scrum",
           ],
         },
         {
-          title: "Cybersecurity",
+          title: "Cybersecurity & IT Support",
           skills: [
+            "Cybersecurity",
+            "Cyberdefense",
+            "AppSec & APIs",
             "Linux",
-            "Application Security",
-            "API Security",
+            "Help Desk / SLA",
             "Vulnerability Analysis",
           ],
         },
         {
-          title: "Tools",
-          skills: ["Git", "GitHub", "Power BI", "Excel", "Bizagi"],
+          title: "Tools & Data",
+          skills: ["Git", "GitHub", "Jenkins", "CI/CD", "Power BI", "Vercel"],
+        },
+      ],
+    },
+    education: {
+      heading: "Education & Certifications",
+      subheading: "Academic degrees, diplomas, and specializations.",
+      items: [
+        {
+          degree: "Computer Engineering",
+          institution: "Duoc UC · Mar 2018 – Jan 2024",
+          type: "Degree",
+        },
+        {
+          degree: "Diplomas in Cybersecurity and Cyberdefense",
+          institution: "Universidad Autónoma de Chile · Dec 2023 – May 2024",
+          type: "Diploma",
+        },
+        {
+          degree: "Certification in AI-Assisted Hacking Fundamentals",
+          institution: "8.8 Academy · April 2026",
+          type: "Certification",
+        },
+        {
+          degree: "Full Stack Java Application Development Trainee",
+          institution: "Talento Digital para Chile / SENCE · Nov 2026",
+          type: "Certification",
+        },
+        {
+          degree: "Certification in Mining Project Management",
+          institution: "Mineclass · April 2026",
+          type: "Certification",
         },
       ],
     },
     contact: {
       heading: "Contact",
       message:
-        "Do you have an interesting project or opportunity? I am open to new professional opportunities in software development, QA, automation, and technology-related areas.",
+        "Let's talk about a role or project. I am open to opportunities in IT, QA, Development, and Cybersecurity.",
       emailLabel: "sergiogpuente88@gmail.com",
-      locationLabel: "Quilpué, Chile",
       copyAction: "Copy email",
       copiedFeedback: "Email copied",
+      locationLabel: "Quilpué, Valparaíso Region, Chile",
     },
   },
 };
