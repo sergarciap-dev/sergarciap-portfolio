@@ -189,6 +189,7 @@ export const portfolioData: Record<Language, PortfolioContent> = {
             "Git",
           ],
           repoUrl: "https://github.com/sergarciap-dev",
+          demoUrl: "https://nexus-ops-agent-xi.vercel.app",
         },
         {
           id: "securebank-qa-framework",
