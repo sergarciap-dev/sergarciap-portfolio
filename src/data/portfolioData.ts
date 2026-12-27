@@ -211,6 +211,8 @@ export const portfolioData: Record<Language, PortfolioContent> = {
             "GitHub",
           ],
           repoUrl: "https://github.com/sergarciap-dev",
+          demoUrl:
+            "https://github.com/sergarciap-dev/securebank-test-framework/actions",
         },
       ],
     },
