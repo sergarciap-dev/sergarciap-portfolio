@@ -214,6 +214,28 @@ export const portfolioData: Record<Language, PortfolioContent> = {
           demoUrl:
             "https://github.com/sergarciap-dev/securebank-test-framework/actions",
         },
+
+        {
+          id: "luthier-desk",
+          category: "Dashboard / CRUD / Supabase",
+          title: "LuthierDesk",
+          screenshotPlaceholder: "Inventario · Órdenes de venta · Soporte",
+          description:
+            "Panel administrativo y sistema CRUD para talleres de luthiería. Integra Supabase (PostgreSQL y Auth) para gestionar inventario, órdenes de venta, métricas en USD y tickets de soporte, con diseño responsive desplegado en GitHub Pages.",
+          problem:
+            "Los talleres y tiendas de instrumentos necesitan centralizar el control de stock, ventas y soporte técnico sin depender de planillas dispersas.",
+          solution:
+            "Se desarrolló una aplicación web en React y Vite conectada a Supabase (PostgreSQL y Auth) con CRUD de inventario, seguimiento de órdenes, tickets por prioridad y despliegue continuo mediante GitHub Actions.",
+          technologies: [
+            "React",
+            "Vite",
+            "Bootstrap",
+            "Supabase",
+            "GitHub Actions",
+          ],
+          repoUrl: "https://github.com/sergarciap-dev/luthier-desk",
+          demoUrl: "https://sergarciap-dev.github.io/luthier-desk/",
+        },
       ],
     },
     about: {
@@ -442,6 +464,27 @@ export const portfolioData: Record<Language, PortfolioContent> = {
             "GitHub",
           ],
           repoUrl: "https://github.com/sergarciap-dev",
+        },
+        {
+          id: "luthier-desk",
+          category: "Dashboard / CRUD / Supabase",
+          title: "LuthierDesk",
+          screenshotPlaceholder: "Inventory · Sales orders · Support",
+          description:
+            "Administrative dashboard and CRUD web application for a guitar store. Integrates Supabase (PostgreSQL and Auth) for inventory, sales orders, USD metrics, and support tickets, with a responsive UI deployed to GitHub Pages.",
+          problem:
+            "Guitar shops and workshops need to centralize stock, sales, and customer support instead of relying on scattered spreadsheets.",
+          solution:
+            "Built a React and Vite web app connected to Supabase (PostgreSQL and Auth) featuring inventory CRUD, order tracking, priority-based support tickets, and CI/CD deployment via GitHub Actions.",
+          technologies: [
+            "React",
+            "Vite",
+            "Bootstrap",
+            "Supabase",
+            "GitHub Actions",
+          ],
+          repoUrl: "https://github.com/sergarciap-dev/luthier-desk",
+          demoUrl: "https://sergarciap-dev.github.io/luthier-desk/",
         },
       ],
     },
