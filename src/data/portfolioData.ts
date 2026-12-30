@@ -236,6 +236,29 @@ export const portfolioData: Record<Language, PortfolioContent> = {
           repoUrl: "https://github.com/sergarciap-dev/luthier-desk",
           demoUrl: "https://sergarciap-dev.github.io/luthier-desk/",
         },
+
+        {
+          id: "guitarshop",
+          category: "E-commerce / Full Stack / Supabase",
+          title: "GuitarSHOP (GuitarLA)",
+          screenshotPlaceholder: "Catálogo · Carrito · Pago Stripe · Soporte",
+          description:
+            "Tienda online de guitarras construida en React y Vite conectada a Supabase. Incluye catálogo dinámico, carrito persistente en localStorage, flujo de pago integrado con Stripe y formulario de soporte enlazado directamente a LuthierDesk.",
+          problem:
+            "Las tiendas de instrumentos requieren una plataforma web ágil que centralice la exhibición del catálogo, el proceso de compra en línea y la recepción de solicitudes de soporte en un solo ecosistema.",
+          solution:
+            "Se desarrolló una SPA en React y Vite con HashRouter para GitHub Pages, consumo de datos desde Supabase, carrito con control de cantidades, checkout con Stripe, integración de tickets hacia LuthierDesk y despliegue continuo mediante GitHub Actions.",
+          technologies: [
+            "React",
+            "Vite",
+            "Bootstrap",
+            "Supabase",
+            "Stripe",
+            "GitHub Actions",
+          ],
+          repoUrl: "https://github.com/sergarciap-dev/GuitarSHOP",
+          demoUrl: "https://sergarciap-dev.github.io/GuitarSHOP/",
+        },
       ],
     },
     about: {
@@ -485,6 +508,28 @@ export const portfolioData: Record<Language, PortfolioContent> = {
           ],
           repoUrl: "https://github.com/sergarciap-dev/luthier-desk",
           demoUrl: "https://sergarciap-dev.github.io/luthier-desk/",
+        },
+        {
+          id: "guitarshop",
+          category: "E-commerce / Full Stack / Supabase",
+          title: "GuitarSHOP (GuitarLA)",
+          screenshotPlaceholder: "Catalog · Cart · Stripe Checkout · Support",
+          description:
+            "Online guitar store built with React and Vite connected to Supabase. Features a dynamic catalog, persistent shopping cart via localStorage, integrated Stripe checkout flow, and a support form directly linked to LuthierDesk.",
+          problem:
+            "Instrument stores need a responsive web platform that centralizes product showcasing, online checkout, and customer support intake within a single ecosystem.",
+          solution:
+            "Built a React and Vite SPA using HashRouter for GitHub Pages, live data fetching from Supabase, quantity-controlled cart management, Stripe checkout integration, support ticket forwarding to LuthierDesk, and continuous deployment via GitHub Actions.",
+          technologies: [
+            "React",
+            "Vite",
+            "Bootstrap",
+            "Supabase",
+            "Stripe",
+            "GitHub Actions",
+          ],
+          repoUrl: "https://github.com/sergarciap-dev/GuitarSHOP",
+          demoUrl: "https://sergarciap-dev.github.io/GuitarSHOP/",
         },
       ],
     },
