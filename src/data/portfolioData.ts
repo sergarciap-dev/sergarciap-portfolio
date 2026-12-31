@@ -145,6 +145,7 @@ export const portfolioData: Record<Language, PortfolioContent> = {
         repository: "Ver repositorio",
         liveDemo: "Ver demo",
       },
+
       items: [
         {
           id: "incident-sla-triage-portal",
@@ -168,6 +169,7 @@ export const portfolioData: Record<Language, PortfolioContent> = {
           repoUrl: "https://github.com/sergarciap-dev/incident-sla-portal",
           demoUrl: "https://incident-sla-portal.vercel.app/",
         },
+
         {
           id: "nexusops-ai-agent",
           category: "IA Operativa / Full-Stack",
@@ -191,6 +193,7 @@ export const portfolioData: Record<Language, PortfolioContent> = {
           repoUrl: "https://github.com/sergarciap-dev",
           demoUrl: "https://nexus-ops-agent-xi.vercel.app",
         },
+
         {
           id: "securebank-qa-framework",
           category: "QA Automation / CI-CD",
@@ -258,6 +261,30 @@ export const portfolioData: Record<Language, PortfolioContent> = {
           ],
           repoUrl: "https://github.com/sergarciap-dev/GuitarSHOP",
           demoUrl: "https://sergarciap-dev.github.io/GuitarSHOP/",
+        },
+
+        {
+          id: "opspulse-bi",
+          category: "Data / BI",
+          title: "OpsPulse BI",
+          screenshotPlaceholder:
+            "Dashboard · KPIs · Gráficos Recharts · Supabase",
+          description:
+            "Dashboard de inteligencia de negocios y analítica de datos construido con React, Vite, Bootstrap, Recharts y Supabase. Incluye gráficos interactivos, tarjetas KPI e interfaz oscura de alto contraste.",
+          problem:
+            "Los equipos necesitan centralizar métricas clave e indicadores operativos en una vista clara que permita analizar datos sin depender de hojas de cálculo dispersas.",
+          solution:
+            "Se desarrolló un dashboard responsivo con React y Vite, visualización de datos interactiva con Recharts, iconografía con Lucide React, paleta dark-slate de alto contraste e integración con Supabase.",
+          technologies: [
+            "React",
+            "Vite",
+            "Bootstrap",
+            "Recharts",
+            "Lucide React",
+            "Supabase",
+          ],
+          repoUrl: "https://github.com/sergarciap-dev/opspulse-bi",
+          demoUrl: "https://sergarciap-dev.github.io/opspulse-bi/",
         },
       ],
     },
@@ -530,6 +557,28 @@ export const portfolioData: Record<Language, PortfolioContent> = {
           ],
           repoUrl: "https://github.com/sergarciap-dev/GuitarSHOP",
           demoUrl: "https://sergarciap-dev.github.io/GuitarSHOP/",
+        },
+        {
+          id: "opspulse-bi",
+          category: "Data / BI",
+          title: "OpsPulse BI",
+          screenshotPlaceholder: "Dashboard · KPIs · Recharts · Supabase",
+          description:
+            "Business intelligence and data analytics dashboard built with React, Vite, Bootstrap, Recharts, and Supabase. Features interactive charts, KPI cards, and a high-contrast dark interface.",
+          problem:
+            "Teams need a centralized, easy-to-read view to track key metrics and operational indicators without relying on scattered spreadsheets.",
+          solution:
+            "Built a responsive analytics dashboard using React and Vite, interactive data visualizations with Recharts, Lucide React icons, a high-contrast dark-slate palette, and Supabase integration.",
+          technologies: [
+            "React",
+            "Vite",
+            "Bootstrap",
+            "Recharts",
+            "Lucide React",
+            "Supabase",
+          ],
+          repoUrl: "https://github.com/sergarciap-dev/opspulse-bi",
+          demoUrl: "https://sergarciap-dev.github.io/opspulse-bi/",
         },
       ],
     },
